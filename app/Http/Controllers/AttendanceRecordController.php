@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\AttendanceCorrectRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use App\Models\AttendanceRecord;
 
 class AttendanceRecordController extends Controller
 {
@@ -16,6 +17,9 @@ class AttendanceRecordController extends Controller
     public function show(Request $request, int $id)
     {
         $user = $request->user();
+        if ($user->admin_status) {
+        return $this->showForAdmin($id);
+    }
         $record = $user->attendanceRecords()->with('breaks')->findOrFail($id);
         $application = $record->applications()
             ->with('proposalBreaks')
@@ -54,8 +58,36 @@ class AttendanceRecordController extends Controller
             'user' => $user,
             'data' => $data,
         ]);
-    }
 
+
+
+    }
+/**
+ * 管理者向けの勤怠詳細(誰の勤怠でも開ける)
+ */
+private function showForAdmin(int $id)
+{
+    $record = AttendanceRecord::with(['user', 'breaks'])->findOrFail($id);
+    $date = Carbon::parse($record->date);
+
+    $attendanceRecord = [
+        'id' => $record->id,
+        'year' => $date->format('Y年'),
+        'date' => $date->format('n月j日'),
+        'clock_in' => $record->clock_in ? substr($record->clock_in, 0, 5) : '',
+        'clock_out' => $record->clock_out ? substr($record->clock_out, 0, 5) : '',
+        'breaks' => $record->breaks->map(fn ($break) => [
+            'break_in' => substr($break->break_in, 0, 5),
+            'break_out' => $break->break_out ? substr($break->break_out, 0, 5) : '',
+        ])->all(),
+        'comment' => $record->comment,
+    ];
+
+    return view('admin.admin-detail', [
+        'user' => $record->user,
+        'attendanceRecord' => $attendanceRecord,
+    ]);
+}
 /**
  * 修正申請を受け付ける
  */
