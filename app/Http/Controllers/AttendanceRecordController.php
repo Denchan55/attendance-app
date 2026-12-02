@@ -93,6 +93,10 @@ private function showForAdmin(int $id)
  */
 public function store(AttendanceCorrectRequest $request, int $id): RedirectResponse
 {
+    if ($request->user()->admin_status) {
+        return $this->updateAsAdmin($request, $id);
+    }
+
     $record = $request->user()->attendanceRecords()->findOrFail($id);
 
     $hasPending = $record->applications()
@@ -128,5 +132,39 @@ public function store(AttendanceCorrectRequest $request, int $id): RedirectRespo
     });
 
     return redirect('/attendance/' . $id);
+}
+/**
+ * 管理者が勤怠を直接修正する(申請は作らない)
+ */
+private function updateAsAdmin(AttendanceCorrectRequest $request, int $id)
+{
+    $record = AttendanceRecord::findOrFail($id);
+    $validated = $request->validated();
+
+    DB::transaction(function () use ($record, $validated) {
+        $record->update([
+            'clock_in' => $validated['new_clock_in'],
+            'clock_out' => $validated['new_clock_out'],
+            'comment' => $validated['comment'],
+        ]);
+
+        $record->breaks()->delete();
+
+        $breakIns = $validated['new_break_in'] ?? [];
+        $breakOuts = $validated['new_break_out'] ?? [];
+
+        foreach ($breakIns as $i => $breakIn) {
+            if ($breakIn === null || $breakIn === '') {
+                continue;
+            }
+
+            $record->breaks()->create([
+                'break_in' => $breakIn,
+                'break_out' => $breakOuts[$i] ?? null,
+            ]);
+        }
+    });
+
+    return redirect('/admin/attendance/list?date=' . Carbon::parse($record->date)->format('Y-m-d'));
 }
 }
