@@ -10,9 +10,7 @@ use Carbon\Carbon;
 
 class AttendanceController extends Controller
 {
-    /**
-     * 打刻画面を表示する
-     */
+
     public function create(Request $request)
     {
         $now = now()->locale('ja');
@@ -23,9 +21,7 @@ class AttendanceController extends Controller
             'formattedTime' => $now->format('H:i'),
         ]);
     }
-    /**
- * 打刻を処理する
- */
+
 public function store(Request $request): RedirectResponse
 {
     $user = $request->user();
@@ -61,9 +57,7 @@ public function store(Request $request): RedirectResponse
     return redirect('/attendance');
 }
 
-/**
- * 今日の勤怠を取得する
- */
+
 private function todayRecord(User $user): AttendanceRecord
 {
     return $user->attendanceRecords()
@@ -71,9 +65,7 @@ private function todayRecord(User $user): AttendanceRecord
         ->firstOrFail();
 }
 
-/**
- * 勤怠一覧を表示する
- */
+
 public function index(Request $request)
 {
     $date = Carbon::parse($request->query('date', now()->format('Y-m')) . '-01');
