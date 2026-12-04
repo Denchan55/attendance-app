@@ -19,6 +19,9 @@ class Application extends Model
         'comment',
         'approval_status',
         ];
+        protected $casts = [
+    'new_date' => 'date',
+];
 
     public function attendanceRecord(): BelongsTo
     {
@@ -33,7 +36,7 @@ class Application extends Model
 
 public function getUserAttribute()
 {
-    return $this->AttendanceRecord->user;
+    return $this->attendanceRecord->user;
 }
 
 public function getApplicationDateAttribute()
