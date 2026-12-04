@@ -51,7 +51,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/staff/list', [AdminStaffController::class, 'index']);
     Route::get('/admin/attendance/staff/{id}', [AdminStaffController::class, 'attendance'])->whereNumber('id');
 Route::get('/stamp_correction_request/approve/{id}', [AdminApplicationController::class, 'show'])->whereNumber('id');
-
+Route::post('/stamp_correction_request/approve/{id}', [AdminApplicationController::class, 'approve'])->whereNumber('id');
     });
 
 Route::post('/admin/logout', [AuthenticatedSessionController::class, 'destroy'])
