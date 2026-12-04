@@ -15,7 +15,9 @@ class ApplicationController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-
+        if ($user->admin_status) {
+    return $this->indexForAdmin();
+}
         $applications = Application::whereHas('attendanceRecord', function ($query) use ($user) {
             $query->where('user_id', $user->id);
         })->orderBy('created_at', 'desc')->get();
@@ -33,10 +35,16 @@ class ApplicationController extends Controller
             'formattedApplications' => $formattedApplications,
         ]);
     }
+private function indexForAdmin()
+{
+    $applications = Application::with('attendanceRecord.user')
+        ->orderBy('created_at', 'desc')
+        ->get();
 
-    /**
-     * 申請の勤怠詳細へ移動する
-     */
+    return view('admin.admin-application-list', [
+        'applications' => $applications,
+    ]);
+}
     public function show(Request $request, int $id): RedirectResponse
     {
         $user = $request->user();
