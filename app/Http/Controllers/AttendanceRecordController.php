@@ -133,9 +133,7 @@ public function store(AttendanceCorrectRequest $request, int $id): RedirectRespo
 
     return redirect('/attendance/' . $id);
 }
-/**
- * 管理者が勤怠を直接修正する(申請は作らない)
- */
+
 private function updateAsAdmin(AttendanceCorrectRequest $request, int $id)
 {
     $record = AttendanceRecord::findOrFail($id);

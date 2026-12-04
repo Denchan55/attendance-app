@@ -29,4 +29,15 @@ class Application extends Model
     {
         return $this->hasMany(ApplicationBreak::class);
     }
+
+
+public function getUserAttribute()
+{
+    return $this->AttendanceRecord->user;
+}
+
+public function getApplicationDateAttribute()
+{
+    return $this->created_at;
+}
 }
