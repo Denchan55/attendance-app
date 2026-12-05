@@ -17,7 +17,7 @@ class AdminStaffController extends Controller
         ]);
     }
 
-    public function attendance(Request $request, int $id)
+    public function monthlyAttendance(Request $request, int $id)
 {
     $user = User::where('admin_status', false)->findOrFail($id);
 
