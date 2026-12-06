@@ -1,10 +1,13 @@
-COACHTECH attendance-app 勤怠管理アプリ
-attendance-appは打刻や修正を効率化し、勤怠管理するためのWebアプリケーションです。出勤・退勤・休憩時間の管理のための打刻機能、遅刻などの修正依頼機能を備え、さらに管理者機能として勤怠/スタッフ一覧、打刻時間の修正依頼の承認機能も備えています。
+# COACHTECH attendance-app 勤怠管理アプリ
 
-作成者
+attendance-appは打刻や修正を効率化し、勤怠管理をするためのWebアプリケーションです。出勤・退勤・休憩時間の管理のための打刻機能、遅刻などの修正依頼機能を備え、さらに管理者機能として勤怠/スタッフ一覧、打刻時間の修正依頼の承認機能も備えています。
+
+## 作成者
+
 江草　英樹
 
-使用技術
+## 使用技術
+
 PHP 8.2
 
 Laravel 10.x
@@ -13,27 +16,17 @@ Laravel Sanctum（API 認証）
 
 Laravel Fortify（ユーザー認証）
 
-Laravel Notification（DatabaseChannel）
-
-Laravel Scheduler
-
 Laravel Eloquent ORM
 
-Laravel Artisan Console
-
-PHPUnit / Pest
+PHPUnit
 
 Vite
-
-Tailwind CSS 3.4
 
 Docker / Docker Compose
 
 Laravel Sail
 
 MySQL 8.4
-
-Nginx
 
 phpMyAdmin
 
@@ -43,6 +36,8 @@ Git / GitHub
 
 WSL2（Windows 開発環境）
 
+## ER図
+
 ```mermaid
 erDiagram
 
@@ -50,8 +45,9 @@ erDiagram
     bigint id PK
     string name
     string email
+    timestamp email_verified_at
     string password
-    string admin_status
+    boolean admin_status
   }
 
   attendance_records {
@@ -147,23 +143,23 @@ DB_DATABASE_TESTING=testing
 ./vendor/bin/sail up -d
 ```
 
-6. 依存関係のインストール
-
-```bash
-./vendor/bin/sail npm install
-./vendor/bin/sail npm run dev
-```
-
-7. アプリケーションキーの生成
+6. アプリケーションキーの生成
 
 ```bash
 ./vendor/bin/sail artisan key:generate
 ```
 
-8. マイグレーション & シーディング
+7. マイグレーション & シーディング
 
 ```bash
 ./vendor/bin/sail artisan migrate --seed
+```
+
+8. 依存関係のインストール
+
+```bash
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
 ```
 
 9. アクセス方法
@@ -174,29 +170,24 @@ DB_DATABASE_TESTING=testing
 -
 - phpMyAdmin: http://localhost:8080
 
-テスト実行
+###　ログイン情報
+
+| 区分 | メールアドレス | パスワード | ログイン画面 |
+| 管理者 | user3@example.com | password | http://localhost/admin/login |
+| 一般ユーザー | user1@example.com | password | http://localhost/login |
+| 一般ユーザー | user2@example.com | password | http://localhost/login |
+
+##　テスト実行
 
 ```bash
 ./vendor/bin/sail artisan test
 ```
 
-補足（Notes）
+###　補足（Notes）
 Vite のポート競合が起きた場合は npm run dev を再実行してください。
 Docker の初回起動には時間がかかる場合があります。
-Seeder により初期データ（書籍データ・ユーザーなど）が自動投入されます。
+Seeder により初期データ（勤怠データ・ユーザーなど）が自動投入されます。
 
-## APIエンドポイント一覧
-
-公開APIです。全エンドポイントは `/api/v1` プレフィックス配下に定義されています。
-
-| HTTPメソッド | URI                                           | 概要                       |
-| ------------ | --------------------------------------------- | -------------------------- |
-| GET          | /api/v1/attendance-records                    | 勤怠一覧                   |
-| GET          | /api/v1/attendance-records/{attendanceRecord} | 勤怠詳細                   |
-| POST         | /api/v1/attendance-records                    | 勤怠登録（201 Created）    |
-| PUT          | /api/v1/attendance-records/{attendanceRecord} | 勤怠更新（200 OK）         |
-| DELETE       | /api/v1/attendance-records/{attendanceRecord} | 勤怠削除（204 No Content） |
-
-完了
+##　完了
 以上で環境構築は完了です。
 アプリケーションを起動し、動作を確認してください。
