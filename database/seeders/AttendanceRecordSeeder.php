@@ -10,10 +10,10 @@ class AttendanceRecordSeeder extends Seeder
 
     public function run(): void
     {
-    $user = User::all();
+    $users = User::where('email', '!=', 'user1@example.com')->get();
     $start = now()->startOfMonth();
     
-    foreach ($user as $user) {
+    foreach ($users as $user) {
         for ($i = 0; $i < $start->daysInMonth; $i++) {
         $date = $start->copy()->addDays($i);
             if ($date->isWeekend()) {
