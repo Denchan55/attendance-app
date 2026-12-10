@@ -8,7 +8,7 @@ use App\Http\Controllers\AdminAttendanceController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AdminStaffController;
 use App\Http\Controllers\AdminApplicationController;
-
+use App\Http\Controllers\ReportController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,6 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/attendance', [AttendanceController::class, 'create']);
     Route::post('/attendance', [AttendanceController::class, 'store']);
     Route::get('/attendance/list', [AttendanceController::class, 'index']);
+    Route::get('/attendance/report', [ReportController::class, 'index']);
     Route::get('/attendance/{id}', [AttendanceRecordController::class, 'show'])
     ->whereNumber('id');
     Route::post('/attendance/{id}', [AttendanceRecordController::class, 'store'])
@@ -35,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/stamp_correction_request/list', [ApplicationController::class, 'index']);
     Route::get('/application/{id}', [ApplicationController::class, 'show'])
     ->whereNumber('id');
+    
 });
 
 
