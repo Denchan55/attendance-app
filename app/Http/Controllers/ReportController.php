@@ -8,15 +8,22 @@ use Carbon\Carbon;
 
 class ReportController extends Controller
 {
-    public function index(Request $request): View
+/**
+ * マイ勤怠レポート(直近6か月の労働時間・残業時間の集計と、今月の異常検知)を表示する
+ *
+ * @param  Request  $request  ログイン中のユーザーを取り出すためのリクエスト
+ * @return View  マイ勤怠レポート画面
+ */
+public function index(Request $request): View
     {
         $user = $request->user();
-        $from = now()->startOfMonth()->subMonths(7);
+        $from = now()->startOfMonth()->subMonths(5);
         $to = now()->endOfMonth();
 
         $records = $user->attendanceRecords()
             ->with('breaks')
-            ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
+            ->whereBetween('date', [$from->toDateString(), $to->toDateString()])    
+            // 労働時間を出せないため、退勤していない勤怠は集計から除外する
             ->whereNotNull('clock_out')
             ->orderBy('date')
             ->get();
@@ -48,6 +55,19 @@ class ReportController extends Controller
     ])
     ->values();
 
-        dd($summary, $monthlyTrend);
+    $thisMonthRecords = $records->filter(
+    fn ($record) => Carbon::parse($record->date)->format('Y-m') === now()->format('Y-m')
+);
+
+$anomalies = [
+    'late_count' => $thisMonthRecords->filter(fn ($record) => $record->clock_in > '09:00:00')->count(),
+    'early_leave_count' => $thisMonthRecords->filter(fn ($record) => $record->clock_out < '18:00:00')->count(),
+    'long_work_count' => $thisMonthRecords->filter(fn ($record) => $record->totalWorkSeconds() > 10 * 60 * 60)->count(),
+];
+        return view('reports.index', [
+    'summary' => $summary,
+    'monthlyTrend' => $monthlyTrend,
+    'anomalies' => $anomalies,
+]);
     }
 }
