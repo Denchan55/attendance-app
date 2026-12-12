@@ -23,6 +23,7 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use App\Http\Responses\LogoutResponse;
 use Laravel\Fortify\Contracts\LogoutResponse as LogoutResponseContract;
 
+
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
@@ -59,10 +60,14 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::registerView(function () {
             return view('user.register');
         });
+        Fortify::verifyEmailView(function () {
+    return view('auth.verify-email');
+});
 
         Fortify::loginView(function () {
             return view('user.user-login');
         });
+
 
 Fortify::authenticateUsing(function (Request $request) {
     $isAdminLogin = $request->is('admin/*');
