@@ -23,7 +23,26 @@ class AdminStaffController extends Controller
 
     $date = Carbon::parse($request->query('date', now()->format('Y-m')) . '-01');
 
-    $records = $user->attendanceRecords()
+$formattedAttendanceRecords = $this->monthlyRows($user, $date);
+
+    return view('admin.staff-attendance-list', [
+        'user' => $user,
+        'formattedAttendanceRecords' => $formattedAttendanceRecords,
+        'date' => $date,
+        'nextMonth' => $date->copy()->addMonth()->format('Y-m'),
+        'previousMonth' => $date->copy()->subMonth()->format('Y-m'),
+    ]);
+}
+/**
+ * 指定した月の、1日ごとの勤怠を、画面表示用の配列にして返す(勤怠のない日は、空欄)
+ *
+ * @param  User  $user  対象のスタッフ
+ * @param  Carbon  $date  対象の月(月初)
+ * @return array<int, array<string, mixed>>
+ */
+private function monthlyRows(User $user, Carbon $date): array
+{
+        $records = $user->attendanceRecords()
         ->with('breaks')
         ->whereBetween('date', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()])
         ->get()
@@ -45,13 +64,6 @@ class AdminStaffController extends Controller
             'total_time' => $isFinished ? gmdate('H:i:s', $record->totalWorkSeconds()) : '',
         ];
     }
-
-    return view('admin.staff-attendance-list', [
-        'user' => $user,
-        'formattedAttendanceRecords' => $formattedAttendanceRecords,
-        'date' => $date,
-        'nextMonth' => $date->copy()->addMonth()->format('Y-m'),
-        'previousMonth' => $date->copy()->subMonth()->format('Y-m'),
-    ]);
+    return $formattedAttendanceRecords;
 }
 }
