@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminStaffController extends Controller
 {
@@ -65,5 +66,32 @@ private function monthlyRows(User $user, Carbon $date): array
         ];
     }
     return $formattedAttendanceRecords;
+}
+public function export(Request $request): StreamedResponse
+{
+    $user = User::where('admin_status', false)->findOrFail($request->input('user_id'));
+    $yearMonth = $request->input('year_month');
+    $date = Carbon::parse($yearMonth . '-01');
+    $rows = $this->monthlyRows($user, $date);
+    $filename = 'attendance_' . $user->id . '_' . $yearMonth . '.csv';
+
+    return response()->streamDownload(function () use ($rows) {
+        $stream = fopen('php://output', 'w');
+
+        fwrite($stream, "\xEF\xBB\xBF");
+        fputcsv($stream, ['日付', '出勤', '退勤', '休憩', '合計']);
+
+        foreach ($rows as $row) {
+            fputcsv($stream, [
+                $row['date'],
+                $row['clock_in'],
+                $row['clock_out'],
+                $row['total_break_time'] ? Carbon::parse($row['total_break_time'])->format('G:i') : '',
+                $row['total_time'] ? Carbon::parse($row['total_time'])->format('G:i') : '',
+            ]);
+        }
+
+        fclose($stream);
+    }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
 }
 }
