@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Http\Requests\ExportAttendanceRequest;
 
 class AdminStaffController extends Controller
 {
@@ -23,7 +25,26 @@ class AdminStaffController extends Controller
 
     $date = Carbon::parse($request->query('date', now()->format('Y-m')) . '-01');
 
-    $records = $user->attendanceRecords()
+$formattedAttendanceRecords = $this->monthlyRows($user, $date);
+
+    return view('admin.staff-attendance-list', [
+        'user' => $user,
+        'formattedAttendanceRecords' => $formattedAttendanceRecords,
+        'date' => $date,
+        'nextMonth' => $date->copy()->addMonth()->format('Y-m'),
+        'previousMonth' => $date->copy()->subMonth()->format('Y-m'),
+    ]);
+}
+/**
+ * 指定した月の、1日ごとの勤怠を、画面表示用の配列にして返す(勤怠のない日は、空欄)
+ *
+ * @param  User  $user  対象のスタッフ
+ * @param  Carbon  $date  対象の月(月初)
+ * @return array<int, array<string, mixed>>
+ */
+private function monthlyRows(User $user, Carbon $date): array
+{
+        $records = $user->attendanceRecords()
         ->with('breaks')
         ->whereBetween('date', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()])
         ->get()
@@ -45,13 +66,38 @@ class AdminStaffController extends Controller
             'total_time' => $isFinished ? gmdate('H:i:s', $record->totalWorkSeconds()) : '',
         ];
     }
+    return $formattedAttendanceRecords;
+}
+/**
+ * スタッフ1人の、指定した月の勤怠を、CSV としてダウンロードさせる。
+ *
+ * 先頭に BOM を付けて、Excel での文字化けを防ぐ。
+ */
+public function export(ExportAttendanceRequest $request): StreamedResponse
+{
+    $user = User::where('admin_status', false)->findOrFail($request->input('user_id'));
+    $yearMonth = $request->input('year_month');
+    $date = Carbon::parse($yearMonth . '-01');
+    $rows = $this->monthlyRows($user, $date);
+    $filename = 'attendance_' . $user->id . '_' . $yearMonth . '.csv';
 
-    return view('admin.staff-attendance-list', [
-        'user' => $user,
-        'formattedAttendanceRecords' => $formattedAttendanceRecords,
-        'date' => $date,
-        'nextMonth' => $date->copy()->addMonth()->format('Y-m'),
-        'previousMonth' => $date->copy()->subMonth()->format('Y-m'),
-    ]);
+    return response()->streamDownload(function () use ($rows) {
+        $stream = fopen('php://output', 'w');
+
+        fwrite($stream, "\xEF\xBB\xBF");
+        fputcsv($stream, ['日付', '出勤', '退勤', '休憩', '合計']);
+
+        foreach ($rows as $row) {
+            fputcsv($stream, [
+                $row['date'],
+                $row['clock_in'],
+                $row['clock_out'],
+                $row['total_break_time'] ? Carbon::parse($row['total_break_time'])->format('G:i') : '',
+                $row['total_time'] ? Carbon::parse($row['total_time'])->format('G:i') : '',
+            ]);
+        }
+
+        fclose($stream);
+    }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
 }
 }
