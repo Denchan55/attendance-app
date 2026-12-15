@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Http\Requests\ExportAttendanceRequest;
 
 class AdminStaffController extends Controller
 {
@@ -67,7 +68,7 @@ private function monthlyRows(User $user, Carbon $date): array
     }
     return $formattedAttendanceRecords;
 }
-public function export(Request $request): StreamedResponse
+public function export(ExportAttendanceRequest $request): StreamedResponse
 {
     $user = User::where('admin_status', false)->findOrFail($request->input('user_id'));
     $yearMonth = $request->input('year_month');
