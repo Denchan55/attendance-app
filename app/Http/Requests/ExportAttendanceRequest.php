@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class ExportAttendanceRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * この操作を実行してよいかを判定する。管理者の確認は、ルートのadminミドルウェアで済んでいるため、常に許可する。
      */
     public function authorize(): bool
     {
@@ -15,7 +15,7 @@ class ExportAttendanceRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * CSV 出力で受け取る、user_id と year_month の入力ルール。
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */

@@ -68,6 +68,11 @@ private function monthlyRows(User $user, Carbon $date): array
     }
     return $formattedAttendanceRecords;
 }
+/**
+ * スタッフ1人の、指定した月の勤怠を、CSV としてダウンロードさせる。
+ *
+ * 先頭に BOM を付けて、Excel での文字化けを防ぐ。
+ */
 public function export(ExportAttendanceRequest $request): StreamedResponse
 {
     $user = User::where('admin_status', false)->findOrFail($request->input('user_id'));
