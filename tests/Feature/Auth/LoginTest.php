@@ -25,6 +25,7 @@ public function test_メールアドレスが未入力の場合バリデーシ�
     ]);
 
     $response = $this->post('/login', [
+        'email' => '',
         'password' => 'password123',
     ]);
 
@@ -41,6 +42,7 @@ public function test_パスワードが未入力の場合バリデーション�
     ]);
 
     $response = $this->post('/login', [
+        'email' => 'test@example.com',
         'password' => '',
     ]);
 

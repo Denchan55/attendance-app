@@ -6,6 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class RegisterTest extends TestCase
 {
@@ -81,7 +82,7 @@ public function test_パスワードが未入力の場合バリデーション�
     /**
      * テストケース ID1-6 
      */
-    public function test_フォームに内容が入力されていた場合、データが正常に保存される(): void
+    public function test_フォームに内容が入力されていた場合データが正常に保存される(): void
     {
         $this->post('/register', [
             'name' => 'Test User',
@@ -89,9 +90,13 @@ public function test_パスワードが未入力の場合バリデーション�
             'password' => 'password123',
             'password_confirmation' => 'password123',
         ]);
+    $user = User::where('email', 'test@example.com')->first();
 
+        $this->assertTrue(Hash::check('password123', $user->password));
         $this->assertDatabaseHas('users', [
+            'name' => 'Test User',
             'email' => 'test@example.com',
+
         ]);
     }
 }
