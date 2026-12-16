@@ -10,7 +10,74 @@ use App\Models\User;
 class RegisterTest extends TestCase
 {
     use RefreshDatabase;
+/**
+ * テストケース ID1-1
+ */
+public function test_名前が未入力の場合バリデーションメッセージが表示される(): void
+{
+    $response = $this->post('/register', [
+        'email' => 'test@example.com',
+        'password' => 'password123',
+        'password_confirmation' => 'password123',
+        'name' => '',
+    ]);
 
+    $response->assertSessionHasErrors(['name' => 'お名前を入力してください']);
+}
+
+/**
+ * テストケース ID1-2
+ */
+public function test_メールアドレスが未入力の場合バリデーションメッセージが表示される(): void
+{
+    $response = $this->post('/register', [
+        'email' => '',
+        'password' => 'password123',
+        'password_confirmation' => 'password123',
+    ]);
+
+    $response->assertSessionHasErrors(['email' => 'メールアドレスを入力してください']);
+}
+
+/**
+ * テストケース ID1-3
+ */
+public function test_パスワードが8文字未満の場合バリデーションメッセージが表示される(): void
+{
+    $response = $this->post('/register', [
+        'email' => 'test@example.com',
+        'password' => 'pass123',
+        'password_confirmation' => 'password123',
+    ]);
+
+    $response->assertSessionHasErrors(['password' => 'パスワードは8文字以上で入力してください']);
+}
+/**
+ * テストケース ID1-4
+ */
+public function test_パスワードが一致しない場合バリデーションメッセージが表示される(): void
+{
+    $response = $this->post('/register', [
+        'email' => 'test@example.com',
+        'password' => 'password123',
+        'password_confirmation' => 'password456',
+    ]);
+
+    $response->assertSessionHasErrors(['password_confirmation' => 'パスワードと一致しません']);
+}
+/**
+ * テストケース ID1-5
+ */
+public function test_パスワードが未入力の場合バリデーションメッセージが表示される(): void
+{
+    $response = $this->post('/register', [
+        'email' => 'test@example.com',
+        'password' => '',
+        'password_confirmation' => 'password123',
+    ]);
+
+    $response->assertSessionHasErrors(['password' => 'パスワードを入力してください']);
+}
     /**
      * テストケース ID1-6 
      */
