@@ -23,12 +23,9 @@ public function test_休憩ボタンが正しく機能する(): void
     AttendanceRecord::factory()->create(['user_id' => $user->id]);
     $this->actingAs($user);
 
-
     $this->get('/attendance')->assertSee('休憩入');
 
-
     $this->post('/attendance', ['action' => 'break_in']);
-
 
     $this->get('/attendance')->assertSee('休憩中');
 }
@@ -43,13 +40,10 @@ public function test_休憩は一日に何回でもできる(): void
     AttendanceRecord::factory()->create(['user_id' => $user->id]);
     $this->actingAs($user);
 
-
     $this->get('/attendance')->assertSee('休憩入');
-
 
     $this->post('/attendance', ['action' => 'break_in']);
     $this->post('/attendance', ['action' => 'break_out']);
-
 
     $this->get('/attendance')->assertSee('休憩入');
 }
@@ -59,21 +53,17 @@ public function test_休憩は一日に何回でもできる(): void
  */
 public function test_休憩戻ボタンが正しく機能する(): void
 {
-
     $user = User::factory()->create();
     AttendanceRecord::factory()->create(['user_id' => $user->id]);
     $this->actingAs($user);
 
-
     $this->get('/attendance')->assertSee('休憩入');
-
 
     $this->post('/attendance', ['action' => 'break_in']);
 
     $this->get('/attendance')->assertSee('休憩戻');
 
     $this->post('/attendance', ['action' => 'break_out']);
-
 
     $this->get('/attendance')->assertSee('出勤中');
 }
@@ -88,14 +78,11 @@ public function test_休憩戻は一日に何回でもできる(): void
     AttendanceRecord::factory()->create(['user_id' => $user->id]);
     $this->actingAs($user);
 
-
     $this->get('/attendance')->assertSee('休憩入');
-
 
     $this->post('/attendance', ['action' => 'break_in']);
     $this->post('/attendance', ['action' => 'break_out']);
     $this->post('/attendance', ['action' => 'break_in']);
-
 
     $this->get('/attendance')->assertSee('休憩戻');
 }
@@ -117,4 +104,5 @@ public function test_休憩時刻が勤怠一覧画面で確認できる(): void
 
     $this->get('/attendance/list')->assertSee('0:30');
 }
+
 }
