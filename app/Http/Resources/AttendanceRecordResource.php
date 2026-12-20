@@ -22,7 +22,10 @@ class AttendanceRecordResource extends JsonResource
     'clock_in' => $this->clock_in,
     'clock_out' => $this->clock_out,
     'comment' => $this->comment,
-];
+    'user_name' => $this->whenLoaded('user', fn () => $this->user->name),
+    'total_time' => $this->total_time === null ? null : substr($this->total_time, 0, 5),
+    'total_break_time' => substr($this->total_break_time, 0, 5),
+    ];
     }
 
 }
