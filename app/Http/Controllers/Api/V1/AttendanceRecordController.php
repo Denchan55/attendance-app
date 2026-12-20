@@ -17,4 +17,10 @@ class AttendanceRecordController extends Controller
 
     return AttendanceRecordResource::collection($attendanceRecords);
 }
+public function show(AttendanceRecord $attendanceRecord)
+{
+    $attendanceRecord->load('user');
+
+    return new AttendanceRecordResource($attendanceRecord);
+}
 }
