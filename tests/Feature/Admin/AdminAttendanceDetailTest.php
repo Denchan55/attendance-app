@@ -17,9 +17,6 @@ use RefreshDatabase;
 /**
  * テストケース ID13-1
  */
-/**
- * テストケース ID13-1
- */
 public function test_勤怠詳細画面に表示されるデータが選択したものになっている(): void
 {
     $user = User::factory()->create(['name' => 'テスト太郎']);
@@ -82,7 +79,8 @@ $this->actingAs($admin);
         'comment' => '電車遅延のため',
     ]);
 
-    $response->assertSessionHasErrors(['new_break_in.0' => '休憩時間が不適切な値です']);}
+    $response->assertSessionHasErrors(['new_break_in.0' => '休憩時間が不適切な値です']);
+}
 /**
  * テストケース ID13-4
  */
@@ -122,4 +120,5 @@ $this->actingAs($admin);
 
     $response->assertSessionHasErrors(['comment' => '備考を記入してください']);
 }
+
 }
