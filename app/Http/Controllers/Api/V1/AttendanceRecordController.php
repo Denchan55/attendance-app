@@ -19,7 +19,7 @@ class AttendanceRecordController extends Controller
 }
 public function show(AttendanceRecord $attendanceRecord)
 {
-    $attendanceRecord->load('user');
+    $attendanceRecord->load('user', 'breaks', 'applications');
 
     return new AttendanceRecordResource($attendanceRecord);
 }
