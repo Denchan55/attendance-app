@@ -6,12 +6,20 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\AttendanceRecord;
 use App\Http\Resources\AttendanceRecordResource;
+use Carbon\Carbon;
 
 class AttendanceRecordController extends Controller
 {
-        public function index()
+    public function index(Request $request)
 {
     $attendanceRecords = AttendanceRecord::with('user')
+        ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
+        ->when($request->date, fn ($query, $date) => $query->where('date', $date))
+        ->when($request->month, function ($query, $month) {
+            $date = Carbon::parse($month . '-01');
+
+    return $query->whereBetween('date', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()]);
+})
         ->latest('date')
         ->paginate(20);
 
