@@ -19,5 +19,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 Route::prefix('v1')->group(function () {
     Route::get('/attendance-records', [AttendanceRecordController::class, 'index']);
-    Route::get('/attendance-records/{attendanceRecord}', [AttendanceRecordController::class, 'show'])->whereNumber('id');
+    Route::get('/attendance-records/{attendanceRecord}', [AttendanceRecordController::class, 'show']);
 });
