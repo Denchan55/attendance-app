@@ -4,13 +4,14 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\Api\V1\IndexAttendanceRecordRequest;
 use App\Models\AttendanceRecord;
 use App\Http\Resources\AttendanceRecordResource;
 use Carbon\Carbon;
 
 class AttendanceRecordController extends Controller
 {
-    public function index(Request $request)
+    public function index(IndexAttendanceRecordRequest $request)
 {
     $attendanceRecords = AttendanceRecord::with('user')
         ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
@@ -21,7 +22,7 @@ class AttendanceRecordController extends Controller
     return $query->whereBetween('date', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()]);
 })
         ->latest('date')
-        ->paginate(20);
+        ->paginate($request->integer('per_page', 20));
 
     return AttendanceRecordResource::collection($attendanceRecords);
 }
