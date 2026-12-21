@@ -8,6 +8,7 @@ use App\Http\Requests\Api\V1\IndexAttendanceRecordRequest;
 use App\Models\AttendanceRecord;
 use App\Http\Resources\AttendanceRecordResource;
 use Carbon\Carbon;
+use App\Http\Requests\Api\V1\StoreAttendanceRecordRequest;
 
 class AttendanceRecordController extends Controller
 {
@@ -31,5 +32,13 @@ public function show(AttendanceRecord $attendanceRecord)
     $attendanceRecord->load('user', 'breaks', 'applications');
 
     return new AttendanceRecordResource($attendanceRecord);
+}
+public function store(StoreAttendanceRecordRequest $request)
+{
+    $attendanceRecord = $request->user()->attendanceRecords()->create($request->validated());
+
+    $attendanceRecord->load(['user', 'breaks']);
+
+    return (new AttendanceRecordResource($attendanceRecord))->response()->setStatusCode(201);
 }
 }
