@@ -9,6 +9,7 @@ use App\Models\AttendanceRecord;
 use App\Http\Resources\AttendanceRecordResource;
 use Carbon\Carbon;
 use App\Http\Requests\Api\V1\StoreAttendanceRecordRequest;
+use App\Http\Requests\Api\V1\UpdateAttendanceRecordRequest;
 
 class AttendanceRecordController extends Controller
 {
@@ -40,5 +41,14 @@ public function store(StoreAttendanceRecordRequest $request)
     $attendanceRecord->load(['user', 'breaks']);
 
     return (new AttendanceRecordResource($attendanceRecord))->response()->setStatusCode(201);
+}
+public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord $attendanceRecord)
+{
+    $this->authorize('update', $attendanceRecord);
+
+    $attendanceRecord->update($request->validated());
+    $attendanceRecord->load(['user', 'breaks']);
+
+    return new AttendanceRecordResource($attendanceRecord);
 }
 }

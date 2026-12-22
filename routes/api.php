@@ -22,5 +22,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/attendance-records/{attendanceRecord}', [AttendanceRecordController::class, 'show']);
     Route::middleware('auth:sanctum')->group(function () {
     Route::post('/attendance-records', [AttendanceRecordController::class, 'store']);
-});
+    Route::match(['put', 'patch'], '/attendance-records/{attendanceRecord}', [AttendanceRecordController::class, 'update']);
+    });
+
 });
