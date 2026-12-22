@@ -10,7 +10,7 @@ class AttendanceRecordPolicy
 {
     public function before(User $user, string $ability): ?bool
 {
-    if ($user->auth) {
+    if ($user->admin_status) {
         return true;
     }
 
@@ -19,11 +19,11 @@ class AttendanceRecordPolicy
 
 public function update(User $user, AttendanceRecord $attendanceRecord): bool
 {
-    return $user->id === $attendanceRecord->user->id;
+    return $user->id === $attendanceRecord->user_id;
 }
 
 public function delete(User $user, AttendanceRecord $attendanceRecord): bool
 {
-    return $user->id === $attendanceRecord->user ->id;
+    return $user->id === $attendanceRecord->user_id;
 }
 }
