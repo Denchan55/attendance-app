@@ -14,7 +14,7 @@ class AttendanceRecordController extends Controller
 {
     public function index(IndexAttendanceRecordRequest $request)
 {
-    $attendanceRecords = AttendanceRecord::with('user')
+    $attendanceRecords = AttendanceRecord::with('user','breaks')
         ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
         ->when($request->date, fn ($query, $date) => $query->where('date', $date))
         ->when($request->month, function ($query, $month) {
