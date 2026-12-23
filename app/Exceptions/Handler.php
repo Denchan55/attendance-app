@@ -7,6 +7,7 @@ use Throwable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class Handler extends ExceptionHandler
 {
@@ -29,6 +30,11 @@ class Handler extends ExceptionHandler
         $this->renderable(function (NotFoundHttpException $e, Request $request) {
     if ($request->is('api/*') && $e->getPrevious() instanceof ModelNotFoundException) {
         return response()->json(['error' => '勤怠情報が見つかりませんでした。'], 404);
+    }
+    });
+    $this->renderable(function (AccessDeniedHttpException $e, Request $request) {
+    if ($request->is('api/*')) {
+        return response()->json(['error' => 'この操作を実行する権限がありません。'], 403);
     }
 });
     }
