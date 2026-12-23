@@ -51,4 +51,13 @@ public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord 
 
     return new AttendanceRecordResource($attendanceRecord);
 }
+public function destroy(AttendanceRecord $attendanceRecord)
+{
+    $this->authorize('delete', $attendanceRecord);
+
+    $attendanceRecord->delete();
+
+    return response()->noContent();
+}
+
 }
