@@ -8,12 +8,14 @@ use App\Http\Requests\Api\V1\IndexAttendanceRecordRequest;
 use App\Models\AttendanceRecord;
 use App\Http\Resources\AttendanceRecordResource;
 use Carbon\Carbon;
+use App\Http\Requests\Api\V1\StoreAttendanceRecordRequest;
+use App\Http\Requests\Api\V1\UpdateAttendanceRecordRequest;
 
 class AttendanceRecordController extends Controller
 {
     public function index(IndexAttendanceRecordRequest $request)
 {
-    $attendanceRecords = AttendanceRecord::with('user')
+    $attendanceRecords = AttendanceRecord::with('user','breaks')
         ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
         ->when($request->date, fn ($query, $date) => $query->where('date', $date))
         ->when($request->month, function ($query, $month) {
@@ -32,4 +34,30 @@ public function show(AttendanceRecord $attendanceRecord)
 
     return new AttendanceRecordResource($attendanceRecord);
 }
+public function store(StoreAttendanceRecordRequest $request)
+{
+    $attendanceRecord = $request->user()->attendanceRecords()->create($request->validated());
+
+    $attendanceRecord->load(['user', 'breaks']);
+
+    return (new AttendanceRecordResource($attendanceRecord))->response()->setStatusCode(201);
+}
+public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord $attendanceRecord)
+{
+    $this->authorize('update', $attendanceRecord);
+
+    $attendanceRecord->update($request->validated());
+    $attendanceRecord->load(['user', 'breaks']);
+
+    return new AttendanceRecordResource($attendanceRecord);
+}
+public function destroy(AttendanceRecord $attendanceRecord)
+{
+    $this->authorize('delete', $attendanceRecord);
+
+    $attendanceRecord->delete();
+
+    return response()->noContent();
+}
+
 }
