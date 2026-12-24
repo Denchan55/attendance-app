@@ -82,4 +82,31 @@ class AttendanceRecordWriteTest extends TestCase
 
         $response->assertStatus(404);
     }
-}
+        /**
+     * テストケース ID18-4
+     */
+    public function test_勤怠を削除できる(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user, ['*']);
+        $record = AttendanceRecord::factory()->create(['user_id' => $user->id]);
+
+        $response = $this->deleteJson("/api/v1/attendance-records/{$record->id}");
+
+        $response->assertStatus(204);
+        $this->assertDatabaseMissing('attendance_records', ['id' => $record->id]);
+    }
+
+    /**
+     * テストケース ID18-4
+     */
+    public function test_存在しないIDの削除は404を返す(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user, ['*']);
+
+        $response = $this->deleteJson('/api/v1/attendance-records/99999');
+
+        $response->assertStatus(404);
+    }
+    }
