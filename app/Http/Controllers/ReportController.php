@@ -66,7 +66,7 @@ $anomalies = [
 ];
         return view('reports.index', [
     'summary' => $summary,
-    'monthlyTrend' => $monthlyTrend,
+    'monthly_trend' => $monthlyTrend,
     'anomalies' => $anomalies,
 ]);
     }
