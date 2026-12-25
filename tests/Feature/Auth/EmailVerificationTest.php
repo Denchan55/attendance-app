@@ -31,4 +31,18 @@ class EmailVerificationTest extends TestCase
 
         Notification::assertSentTo($user, VerifyEmail::class);
     }
+
+        /**
+     * テストケース ID16-2
+     */
+    public function test_認証誘導画面に認証はこちらからボタンが表示される(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $response = $this->actingAs($user)->get('/email/verify');
+
+        $response->assertStatus(200);
+        $response->assertSee('認証はこちらから');
+        $response->assertSee('http://localhost:8025');
+    }
 }
