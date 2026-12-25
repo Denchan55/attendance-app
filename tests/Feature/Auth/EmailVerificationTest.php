@@ -8,7 +8,7 @@ use Tests\TestCase;
 use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Notification;
-
+use Illuminate\Support\Facades\URL;
 
 class EmailVerificationTest extends TestCase
 {
@@ -44,5 +44,22 @@ class EmailVerificationTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('認証はこちらから');
         $response->assertSee('http://localhost:8025');
+    }
+    /**
+     * テストケース ID16-3
+     */
+    public function test_メール認証を完了すると勤怠登録画面に遷移する(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $verificationUrl = URL::temporarySignedRoute(
+            'verification.verify',
+            now()->addMinutes(60),
+            ['id' => $user->id, 'hash' => sha1($user->email)]
+        );
+
+        $response = $this->actingAs($user)->get($verificationUrl);
+
+        $response->assertRedirect('/attendance?verified=1');
     }
 }
