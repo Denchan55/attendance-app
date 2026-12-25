@@ -11,6 +11,7 @@ use Laravel\Sanctum\Sanctum;
 
 class AttendanceRecordAuthTest extends TestCase
 {
+        use RefreshDatabase;
     /**
      * テストケース　ID19-1
      */
