@@ -7,10 +7,11 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
 
 class AttendanceController extends Controller
 {
-    public function create(Request $request)
+    public function create(Request $request): View
     {
         $now = now()->locale('ja');
 
@@ -63,7 +64,7 @@ class AttendanceController extends Controller
             ->firstOrFail();
     }
 
-    public function index(Request $request)
+    public function index(Request $request): View 
     {
         $date = Carbon::parse($request->query('date', now()->format('Y-m')).'-01');
 

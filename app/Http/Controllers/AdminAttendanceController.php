@@ -6,13 +6,15 @@ use App\Models\AttendanceRecord;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
+
 
 class AdminAttendanceController extends Controller
 {
     /**
      * 日次の勤怠一覧を表示する
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $date = $this->resolveDate($request->query('date'));
 
