@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Application;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
+use Illuminate\Contracts\View\View;
 
 class AdminApplicationController extends Controller
 {

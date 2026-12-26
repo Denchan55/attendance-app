@@ -8,13 +8,14 @@ use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Contracts\View\View;
 
 class AttendanceRecordController extends Controller
 {
     /**
      * 勤怠詳細を表示する
      */
-    public function show(Request $request, int $id)
+    public function show(Request $request, int $id): View
     {
         $user = $request->user();
         if ($user->admin_status) {
@@ -64,7 +65,7 @@ class AttendanceRecordController extends Controller
     /**
      * 管理者向けの勤怠詳細(誰の勤怠でも開ける)
      */
-    private function showForAdmin(int $id)
+    private function showForAdmin(int $id): View
     {
         $record = AttendanceRecord::with(['user', 'breaks'])->findOrFail($id);
         $date = Carbon::parse($record->date);
@@ -134,7 +135,7 @@ class AttendanceRecordController extends Controller
         return redirect('/attendance/'.$id);
     }
 
-    private function updateAsAdmin(AttendanceCorrectRequest $request, int $id)
+    private function updateAsAdmin(AttendanceCorrectRequest $request, int $id): RedirectResponse
     {
         $record = AttendanceRecord::findOrFail($id);
         $validated = $request->validated();
