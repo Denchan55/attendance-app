@@ -37,7 +37,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($monthlyTrend as $row)
+            @foreach($monthly_trend as $row)
                 <tr>
                     <td>{{ $row['month'] }}</td>
                     <td>{{ floor($row['work_minutes'] / 60) }}h {{ $row['work_minutes'] % 60 }}m</td>
