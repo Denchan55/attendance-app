@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Carbon\Carbon;
 
 class Application extends Model
 {
@@ -34,12 +35,12 @@ class Application extends Model
         return $this->hasMany(ApplicationBreak::class);
     }
 
-    public function getUserAttribute()
+    public function getUserAttribute(): User
     {
         return $this->attendanceRecord->user;
     }
 
-    public function getApplicationDateAttribute()
+    public function getApplicationDateAttribute(): Carbon
     {
         return $this->created_at;
     }

@@ -9,10 +9,13 @@ use App\Http\Requests\Api\V1\UpdateAttendanceRecordRequest;
 use App\Http\Resources\AttendanceRecordResource;
 use App\Models\AttendanceRecord;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 
 class AttendanceRecordController extends Controller
 {
-    public function index(IndexAttendanceRecordRequest $request)
+    public function index(IndexAttendanceRecordRequest $request): AnonymousResourceCollection
     {
         $attendanceRecords = AttendanceRecord::with('user', 'breaks')
             ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
@@ -28,14 +31,14 @@ class AttendanceRecordController extends Controller
         return AttendanceRecordResource::collection($attendanceRecords);
     }
 
-    public function show(AttendanceRecord $attendanceRecord)
+    public function show(AttendanceRecord $attendanceRecord): AttendanceRecordResource
     {
         $attendanceRecord->load('user', 'breaks', 'applications');
 
         return new AttendanceRecordResource($attendanceRecord);
     }
 
-    public function store(StoreAttendanceRecordRequest $request)
+    public function store(StoreAttendanceRecordRequest $request): JsonResponse
     {
         $attendanceRecord = $request->user()->attendanceRecords()->create($request->validated());
 
@@ -44,7 +47,7 @@ class AttendanceRecordController extends Controller
         return (new AttendanceRecordResource($attendanceRecord))->response()->setStatusCode(201);
     }
 
-    public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord $attendanceRecord)
+    public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord $attendanceRecord): AttendanceRecordResource
     {
         $this->authorize('update', $attendanceRecord);
 
@@ -54,7 +57,7 @@ class AttendanceRecordController extends Controller
         return new AttendanceRecordResource($attendanceRecord);
     }
 
-    public function destroy(AttendanceRecord $attendanceRecord)
+    public function destroy(AttendanceRecord $attendanceRecord): Response
     {
         $this->authorize('delete', $attendanceRecord);
 
