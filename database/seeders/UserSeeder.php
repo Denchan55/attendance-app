@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-
     public function run(): void
     {
         User::forceCreate([
@@ -30,7 +29,7 @@ class UserSeeder extends Seeder
             'email' => 'user3@example.com',
             'password' => Hash::make('password'),
             'email_verified_at' => now(),
-            'admin_status' => true, 
+            'admin_status' => true,
         ]);
     }
 }

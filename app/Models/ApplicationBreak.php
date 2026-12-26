@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-
 class ApplicationBreak extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'application_id',
         'break_in',

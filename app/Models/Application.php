@@ -18,10 +18,11 @@ class Application extends Model
         'new_clock_out',
         'comment',
         'approval_status',
-        ];
-        protected $casts = [
-    'new_date' => 'date',
-];
+    ];
+
+    protected $casts = [
+        'new_date' => 'date',
+    ];
 
     public function attendanceRecord(): BelongsTo
     {
@@ -33,14 +34,13 @@ class Application extends Model
         return $this->hasMany(ApplicationBreak::class);
     }
 
+    public function getUserAttribute()
+    {
+        return $this->attendanceRecord->user;
+    }
 
-public function getUserAttribute()
-{
-    return $this->attendanceRecord->user;
-}
-
-public function getApplicationDateAttribute()
-{
-    return $this->created_at;
-}
+    public function getApplicationDateAttribute()
+    {
+        return $this->created_at;
+    }
 }

@@ -3,61 +3,63 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Requests\Api\V1\IndexAttendanceRecordRequest;
-use App\Models\AttendanceRecord;
-use App\Http\Resources\AttendanceRecordResource;
-use Carbon\Carbon;
 use App\Http\Requests\Api\V1\StoreAttendanceRecordRequest;
 use App\Http\Requests\Api\V1\UpdateAttendanceRecordRequest;
+use App\Http\Resources\AttendanceRecordResource;
+use App\Models\AttendanceRecord;
+use Carbon\Carbon;
 
 class AttendanceRecordController extends Controller
 {
     public function index(IndexAttendanceRecordRequest $request)
-{
-    $attendanceRecords = AttendanceRecord::with('user','breaks')
-        ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
-        ->when($request->date, fn ($query, $date) => $query->where('date', $date))
-        ->when($request->month, function ($query, $month) {
-            $date = Carbon::parse($month . '-01');
+    {
+        $attendanceRecords = AttendanceRecord::with('user', 'breaks')
+            ->when($request->user_id, fn ($query, $userId) => $query->where('user_id', $userId))
+            ->when($request->date, fn ($query, $date) => $query->where('date', $date))
+            ->when($request->month, function ($query, $month) {
+                $date = Carbon::parse($month.'-01');
 
-    return $query->whereBetween('date', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()]);
-})
-        ->latest('date')
-        ->paginate($request->integer('per_page', 20));
+                return $query->whereBetween('date', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()]);
+            })
+            ->latest('date')
+            ->paginate($request->integer('per_page', 20));
 
-    return AttendanceRecordResource::collection($attendanceRecords);
-}
-public function show(AttendanceRecord $attendanceRecord)
-{
-    $attendanceRecord->load('user', 'breaks', 'applications');
+        return AttendanceRecordResource::collection($attendanceRecords);
+    }
 
-    return new AttendanceRecordResource($attendanceRecord);
-}
-public function store(StoreAttendanceRecordRequest $request)
-{
-    $attendanceRecord = $request->user()->attendanceRecords()->create($request->validated());
+    public function show(AttendanceRecord $attendanceRecord)
+    {
+        $attendanceRecord->load('user', 'breaks', 'applications');
 
-    $attendanceRecord->load(['user', 'breaks']);
+        return new AttendanceRecordResource($attendanceRecord);
+    }
 
-    return (new AttendanceRecordResource($attendanceRecord))->response()->setStatusCode(201);
-}
-public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord $attendanceRecord)
-{
-    $this->authorize('update', $attendanceRecord);
+    public function store(StoreAttendanceRecordRequest $request)
+    {
+        $attendanceRecord = $request->user()->attendanceRecords()->create($request->validated());
 
-    $attendanceRecord->update($request->validated());
-    $attendanceRecord->load(['user', 'breaks']);
+        $attendanceRecord->load(['user', 'breaks']);
 
-    return new AttendanceRecordResource($attendanceRecord);
-}
-public function destroy(AttendanceRecord $attendanceRecord)
-{
-    $this->authorize('delete', $attendanceRecord);
+        return (new AttendanceRecordResource($attendanceRecord))->response()->setStatusCode(201);
+    }
 
-    $attendanceRecord->delete();
+    public function update(UpdateAttendanceRecordRequest $request, AttendanceRecord $attendanceRecord)
+    {
+        $this->authorize('update', $attendanceRecord);
 
-    return response()->noContent();
-}
+        $attendanceRecord->update($request->validated());
+        $attendanceRecord->load(['user', 'breaks']);
 
+        return new AttendanceRecordResource($attendanceRecord);
+    }
+
+    public function destroy(AttendanceRecord $attendanceRecord)
+    {
+        $this->authorize('delete', $attendanceRecord);
+
+        $attendanceRecord->delete();
+
+        return response()->noContent();
+    }
 }

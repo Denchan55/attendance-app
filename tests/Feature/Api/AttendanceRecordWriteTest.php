@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Api;
 
+use App\Models\AttendanceRecord;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
-use App\Models\AttendanceRecord;
 
 class AttendanceRecordWriteTest extends TestCase
 {
@@ -32,7 +32,8 @@ class AttendanceRecordWriteTest extends TestCase
             'date' => '2026-12-24',
         ]);
     }
-        /**
+
+    /**
      * テストケース ID18-2
      */
     public function test_必須項目が欠けていると422と日本語のエラーメッセージが返る(): void
@@ -45,7 +46,8 @@ class AttendanceRecordWriteTest extends TestCase
         $response->assertStatus(422)
             ->assertJsonPath('errors.date.0', '勤怠日は必須です。');
     }
-        /**
+
+    /**
      * テストケース ID18-3
      */
     public function test_勤怠を更新できる(): void
@@ -82,7 +84,8 @@ class AttendanceRecordWriteTest extends TestCase
 
         $response->assertStatus(404);
     }
-        /**
+
+    /**
      * テストケース ID18-4
      */
     public function test_勤怠を削除できる(): void
@@ -109,4 +112,4 @@ class AttendanceRecordWriteTest extends TestCase
 
         $response->assertStatus(404);
     }
-    }
+}

@@ -2,16 +2,16 @@
 
 namespace Tests\Feature\Api;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
 use App\Models\AttendanceRecord;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
 
 class AttendanceRecordAuthTest extends TestCase
 {
-        use RefreshDatabase;
+    use RefreshDatabase;
+
     /**
      * テストケース　ID19-1
      */
@@ -19,15 +19,15 @@ class AttendanceRecordAuthTest extends TestCase
     {
         $record = AttendanceRecord::factory()->create();
 
-        $this->postJson('/api/v1/attendance-records',[])
+        $this->postJson('/api/v1/attendance-records', [])
             ->assertStatus(401)
             ->assertJson(['message' => 'Unauthenticated.']);
 
-        $this->putJson("/api/v1/attendance-records/{$record->id}",[])
+        $this->putJson("/api/v1/attendance-records/{$record->id}", [])
             ->assertStatus(401)
             ->assertJson(['message' => 'Unauthenticated.']);
 
-        $this->deleteJson("/api/v1/attendance-records/{$record->id}",[])
+        $this->deleteJson("/api/v1/attendance-records/{$record->id}", [])
             ->assertStatus(401)
             ->assertJson(['message' => 'Unauthenticated.']);
     }
@@ -35,7 +35,7 @@ class AttendanceRecordAuthTest extends TestCase
      * テストケース ID19-1
      */
 
-/**
+    /**
      * テストケース ID19-2
      */
     public function test_自分の勤怠は更新も削除もできる(): void
@@ -74,5 +74,3 @@ class AttendanceRecordAuthTest extends TestCase
             ->assertJson(['error' => 'この操作を実行する権限がありません。']);
     }
 }
-
-

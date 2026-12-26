@@ -2,13 +2,14 @@
 
 namespace Tests\Feature\Api;
 
+use App\Models\AttendanceRecord;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
-use App\Models\AttendanceRecord;
 
 class AttendanceRecordReadTest extends TestCase
 {
     use RefreshDatabase;
+
     /**
      * テストケース ID17-1
      */
@@ -22,7 +23,8 @@ class AttendanceRecordReadTest extends TestCase
             ->assertJsonCount(3, 'data')
             ->assertJsonStructure(['data', 'meta' => ['current_page', 'last_page', 'per_page', 'total']]);
     }
-        /**
+
+    /**
      * テストケース ID17-2
      */
     public function test_勤怠詳細にユーザーと休憩と修正申請が含まれる(): void
@@ -43,6 +45,7 @@ class AttendanceRecordReadTest extends TestCase
             ->assertJsonCount(1, 'data.breaks')
             ->assertJsonCount(1, 'data.applications');
     }
+
     /**
      * テストケース ID17-3
      */

@@ -16,8 +16,8 @@ class ApplicationController extends Controller
     {
         $user = $request->user();
         if ($user->admin_status) {
-    return $this->indexForAdmin();
-}
+            return $this->indexForAdmin();
+        }
         $applications = Application::whereHas('attendanceRecord', function ($query) use ($user) {
             $query->where('user_id', $user->id);
         })->orderBy('created_at', 'desc')->get();
@@ -35,16 +35,18 @@ class ApplicationController extends Controller
             'formattedApplications' => $formattedApplications,
         ]);
     }
-private function indexForAdmin()
-{
-    $applications = Application::with('attendanceRecord.user')
-        ->orderBy('created_at', 'desc')
-        ->get();
 
-    return view('admin.admin-application-list', [
-        'applications' => $applications,
-    ]);
-}
+    private function indexForAdmin()
+    {
+        $applications = Application::with('attendanceRecord.user')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('admin.admin-application-list', [
+            'applications' => $applications,
+        ]);
+    }
+
     public function show(Request $request, int $id): RedirectResponse
     {
         $user = $request->user();
@@ -53,6 +55,6 @@ private function indexForAdmin()
             $query->where('user_id', $user->id);
         })->findOrFail($id);
 
-        return redirect('/attendance/' . $application->attendance_record_id);
+        return redirect('/attendance/'.$application->attendance_record_id);
     }
 }

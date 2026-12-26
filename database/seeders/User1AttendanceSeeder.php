@@ -13,7 +13,7 @@ class User1AttendanceSeeder extends Seeder
         $user = User::where('email', 'user1@example.com')->first();
 
         for ($m = 5; $m >= 1; $m--) {
-            $dates = $this->weekdays(now()->startOfMonth()->subMonths($m),15);
+            $dates = $this->weekdays(now()->startOfMonth()->subMonths($m), 15);
 
             foreach ($dates as $date) {
                 $this->createRecord($user, $date, '09:00:00', '18:00:00');
