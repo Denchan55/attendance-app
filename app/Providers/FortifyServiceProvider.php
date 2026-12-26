@@ -6,23 +6,22 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Http\Requests\LoginRequest;
+use App\Http\Responses\LoginResponse;
+use App\Http\Responses\LogoutResponse;
+use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
-use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
-use Laravel\Fortify\Fortify;
-use App\Http\Requests\LoginRequest;
-use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
-use App\Http\Responses\LoginResponse;
+use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
-use App\Http\Responses\LogoutResponse;
 use Laravel\Fortify\Contracts\LogoutResponse as LogoutResponseContract;
-
+use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -30,11 +29,11 @@ class FortifyServiceProvider extends ServiceProvider
      * Register any application services.
      */
     public function register(): void
-{
-    $this->app->bind(FortifyLoginRequest::class, LoginRequest::class);
-    $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
-    $this->app->singleton(LogoutResponseContract::class, LogoutResponse::class);
-}
+    {
+        $this->app->bind(FortifyLoginRequest::class, LoginRequest::class);
+        $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
+        $this->app->singleton(LogoutResponseContract::class, LogoutResponse::class);
+    }
 
     /**
      * Bootstrap any application services.
@@ -61,25 +60,24 @@ class FortifyServiceProvider extends ServiceProvider
             return view('user.register');
         });
         Fortify::verifyEmailView(function () {
-    return view('auth.verify-email');
-});
+            return view('auth.verify-email');
+        });
 
         Fortify::loginView(function () {
             return view('user.user-login');
         });
 
+        Fortify::authenticateUsing(function (Request $request) {
+            $isAdminLogin = $request->is('admin/*');
+            $user = User::where('email', $request->email)->first();
 
-Fortify::authenticateUsing(function (Request $request) {
-    $isAdminLogin = $request->is('admin/*');
-    $user = User::where('email', $request->email)->first();
+            if ($user && Hash::check($request->password, $user->password) && ($isAdminLogin ? $user->admin_status : ! $user->admin_status)) {
+                return $user;
+            }
 
-    if ($user && Hash::check($request->password, $user->password) && ($isAdminLogin ? $user->admin_status : ! $user->admin_status)) {
-        return $user;
-    }
-
-    throw ValidationException::withMessages([
-        'email' => ['ログイン情報が登録されていません'],
-    ]);
-});
+            throw ValidationException::withMessages([
+                'email' => ['ログイン情報が登録されていません'],
+            ]);
+        });
     }
 }

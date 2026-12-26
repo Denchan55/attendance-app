@@ -2,17 +2,17 @@
 
 namespace Tests\Feature\Auth;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
 use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
+use Tests\TestCase;
 
 class EmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
+
     /**
      * テストケース　ID16-1
      */
@@ -20,19 +20,19 @@ class EmailVerificationTest extends TestCase
     {
         Notification::fake();
 
-        $this->post('/register',[
-            'name'=> 'Test User',
+        $this->post('/register', [
+            'name' => 'Test User',
             'email' => 'test@example.com',
             'password' => 'password123',
-            'password_confirmation' => 'password123'
+            'password_confirmation' => 'password123',
         ]);
 
-        $user = User::where('email','test@example.com')->first();
+        $user = User::where('email', 'test@example.com')->first();
 
         Notification::assertSentTo($user, VerifyEmail::class);
     }
 
-        /**
+    /**
      * テストケース ID16-2
      */
     public function test_認証誘導画面に認証はこちらからボタンが表示される(): void
@@ -45,6 +45,7 @@ class EmailVerificationTest extends TestCase
         $response->assertSee('認証はこちらから');
         $response->assertSee('http://localhost:8025');
     }
+
     /**
      * テストケース ID16-3
      */

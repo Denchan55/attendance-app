@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ExportAttendanceRequest extends FormRequest
@@ -17,13 +18,13 @@ class ExportAttendanceRequest extends FormRequest
     /**
      * CSV 出力で受け取る、user_id と year_month の入力ルール。
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-        'user_id' => ['required', 'integer', 'exists:users,id'],
-        'year_month' => ['required', 'date_format:Y-m'],
-    ];
+            'user_id' => ['required', 'integer', 'exists:users,id'],
+            'year_month' => ['required', 'date_format:Y-m'],
+        ];
     }
 }
