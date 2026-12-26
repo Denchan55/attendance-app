@@ -5,9 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\AttendanceRecord;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
-
+use Illuminate\Http\Request;
 
 class AdminAttendanceController extends Controller
 {

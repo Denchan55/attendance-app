@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AttendanceCorrectRequest;
 use App\Models\AttendanceRecord;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Contracts\View\View;
 
 class AttendanceRecordController extends Controller
 {

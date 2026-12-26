@@ -3,16 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Contracts\View\View;
 
 class AdminApplicationController extends Controller
 {
     /**
      * 修正申請の詳細(承認画面)を表示する
      */
-    public function show(int $id):View
+    public function show(int $id): View
     {
         $application = Application::with(['attendanceRecord.user', 'proposalBreaks'])
             ->findOrFail($id);
@@ -26,7 +26,7 @@ class AdminApplicationController extends Controller
     /**
      * 修正申請を承認し、勤怠に反映する
      */
-    public function approve(int $id):RedirectResponse
+    public function approve(int $id): RedirectResponse
     {
         $application = Application::with(['attendanceRecord', 'proposalBreaks'])->findOrFail($id);
 

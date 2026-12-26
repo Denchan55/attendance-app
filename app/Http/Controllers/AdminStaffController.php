@@ -5,10 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ExportAttendanceRequest;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
-use Illuminate\Contracts\View\View;
-
 
 class AdminStaffController extends Controller
 {
