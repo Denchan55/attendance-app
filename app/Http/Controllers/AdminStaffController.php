@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ExportAttendanceRequest;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminStaffController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $users = User::where('admin_status', false)->orderBy('id')->get();
 
@@ -19,7 +20,7 @@ class AdminStaffController extends Controller
         ]);
     }
 
-    public function attendance(Request $request, int $id)
+    public function attendance(Request $request, int $id): View
     {
         $user = User::where('admin_status', false)->findOrFail($id);
 

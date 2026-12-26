@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Application;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class ApplicationController extends Controller
     /**
      * 申請一覧を表示する
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $user = $request->user();
         if ($user->admin_status) {
@@ -36,7 +37,7 @@ class ApplicationController extends Controller
         ]);
     }
 
-    private function indexForAdmin()
+    private function indexForAdmin(): View
     {
         $applications = Application::with('attendanceRecord.user')
             ->orderBy('created_at', 'desc')
