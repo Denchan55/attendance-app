@@ -13,7 +13,7 @@ class AttendanceRecordAuthTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * テストケース　ID19-1
+     * テストケース ID19-1
      */
     public function test_未認証の書き込みは401を返す(): void
     {
@@ -31,10 +31,7 @@ class AttendanceRecordAuthTest extends TestCase
             ->assertStatus(401)
             ->assertJson(['message' => 'Unauthenticated.']);
     }
-    /**
-     * テストケース ID19-1
-     */
-
+    
     /**
      * テストケース ID19-2
      */
