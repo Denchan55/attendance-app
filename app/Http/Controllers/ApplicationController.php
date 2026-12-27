@@ -36,7 +36,9 @@ class ApplicationController extends Controller
             'formattedApplications' => $formattedApplications,
         ]);
     }
-
+/**
+     * 管理者向けの申請一覧(全ユーザーの申請を、新しい順に表示する)
+     */
     private function indexForAdmin(): View
     {
         $applications = Application::with('attendanceRecord.user')
@@ -47,7 +49,9 @@ class ApplicationController extends Controller
             'applications' => $applications,
         ]);
     }
-
+    /**
+    * 申請の勤怠詳細へ移動する
+    */
     public function show(Request $request, int $id): RedirectResponse
     {
         $user = $request->user();

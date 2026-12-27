@@ -11,6 +11,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminStaffController extends Controller
 {
+    /**
+    * 一般ユーザーの一覧を表示する
+    */
     public function index(): View
     {
         $users = User::where('admin_status', false)->orderBy('id')->get();

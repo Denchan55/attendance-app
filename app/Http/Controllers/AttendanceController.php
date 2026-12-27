@@ -11,6 +11,9 @@ use Illuminate\Http\Request;
 
 class AttendanceController extends Controller
 {
+    /**
+        * 打刻画面を表示する
+    */
     public function create(Request $request): View
     {
         $now = now()->locale('ja');
@@ -21,7 +24,9 @@ class AttendanceController extends Controller
             'formattedTime' => $now->format('H:i'),
         ]);
     }
-
+    /**
+        * 打刻を処理する
+    */
     public function store(Request $request): RedirectResponse
     {
         $user = $request->user();
@@ -56,14 +61,18 @@ class AttendanceController extends Controller
 
         return redirect('/attendance');
     }
-
+    /**
+        * 今日の勤怠を取得する
+    */
     private function todayRecord(User $user): AttendanceRecord
     {
         return $user->attendanceRecords()
             ->whereDate('date', today())
             ->firstOrFail();
     }
-
+    /**
+        * 勤怠一覧を表示する
+    */
     public function index(Request $request): View
     {
         $date = Carbon::parse($request->query('date', now()->format('Y-m')).'-01');
