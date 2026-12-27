@@ -174,7 +174,7 @@ DB_DATABASE_TESTING=testing
 ## ログイン情報
 
 | 区分 | メールアドレス | パスワード | ログイン画面 |
-| ____ | ____ | ____ | ____ |
+| --- | --- | --- | --- |
 | 管理者 | user3@example.com | password | http://localhost/admin/login |
 | 一般ユーザー | user1@example.com | password | http://localhost/login |
 | 一般ユーザー | user2@example.com | password | http://localhost/login |
