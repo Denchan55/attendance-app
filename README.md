@@ -48,6 +48,7 @@ erDiagram
     timestamp email_verified_at
     string password
     boolean admin_status
+    string remember_token
   }
 
   attendance_records {
@@ -84,13 +85,13 @@ erDiagram
   }
 
 
-  users ||--o{ attendance_records :has
+  users ||--o{ attendance_records :records
 
-  attendance_records ||--o{ breaks : has
+  attendance_records ||--o{ breaks : includes
 
-  attendance_records ||--o{ applications : has
+  attendance_records ||--o{ applications : "is corrected by"
 
-  applications ||--o{ application_breaks : has
+  applications ||--o{ application_breaks : includes
 
 ```
 
@@ -170,24 +171,39 @@ DB_DATABASE_TESTING=testing
 -
 - phpMyAdmin: http://localhost:8080
 
-###　ログイン情報
+## ログイン情報
 
 | 区分 | メールアドレス | パスワード | ログイン画面 |
+| --- | --- | --- | --- |
 | 管理者 | user3@example.com | password | http://localhost/admin/login |
 | 一般ユーザー | user1@example.com | password | http://localhost/login |
 | 一般ユーザー | user2@example.com | password | http://localhost/login |
 
-##　テスト実行
+## テスト実行
 
 ```bash
 ./vendor/bin/sail artisan test
 ```
 
-###　補足（Notes）
+## 補足（Notes）
+
 Vite のポート競合が起きた場合は npm run dev を再実行してください。
 Docker の初回起動には時間がかかる場合があります。
 Seeder により初期データ（勤怠データ・ユーザーなど）が自動投入されます。
 
-##　完了
+## APIエンドポイント一覧
+
+公開APIです。全エンドポイントは `/api/v1` プレフィックス配下に定義されています。
+
+| HTTPメソッド | URI                                             | 概要                 |
+| ------------ | ---------------------------------------------- | -------------------- |
+| GET          | /api/v1/attendance-records                     | 勤怠一覧              |
+| GET          | /api/v1/attendance-records/{attendanceRecord}  | 勤怠詳細              |
+| POST         | /api/v1/attendance-records                     | 勤怠登録（201Created）|
+|PUT           | /api/v1/attendance-records/{attendanceRecord}  | 勤怠更新（200 OK）     |
+|DELETE        | /api/v1/attendance-records/{attendanceRecord}  | 勤怠削除（204NoContent）|
+
+## 完了
+
 以上で環境構築は完了です。
 アプリケーションを起動し、動作を確認してください。
