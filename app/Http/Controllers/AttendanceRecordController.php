@@ -134,9 +134,10 @@ class AttendanceRecordController extends Controller
 
         return redirect('/attendance/'.$id);
     }
+
     /**
-    * 管理者が勤怠を直接修正する(申請は作らない)
-    */
+     * 管理者が勤怠を直接修正する(申請は作らない)
+     */
     private function updateAsAdmin(AttendanceCorrectRequest $request, int $id): RedirectResponse
     {
         $record = AttendanceRecord::findOrFail($id);

@@ -101,7 +101,7 @@ class AttendanceRecordWriteTest extends TestCase
     }
 
     /**
-    * テストケース ID18-4(手順2)
+     * テストケース ID18-4(手順2)
      */
     public function test_存在しないIDの削除は404を返す(): void
     {

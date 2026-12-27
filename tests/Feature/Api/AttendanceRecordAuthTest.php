@@ -31,7 +31,7 @@ class AttendanceRecordAuthTest extends TestCase
             ->assertStatus(401)
             ->assertJson(['message' => 'Unauthenticated.']);
     }
-    
+
     /**
      * テストケース ID19-2
      */
