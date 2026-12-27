@@ -14,7 +14,7 @@ class EmailVerificationTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * テストケース　ID16-1
+     * テストケース ID16-1
      */
     public function test_会員登録後に認証メールが送信される(): void
     {

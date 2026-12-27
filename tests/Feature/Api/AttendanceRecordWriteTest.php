@@ -48,7 +48,7 @@ class AttendanceRecordWriteTest extends TestCase
     }
 
     /**
-     * テストケース ID18-3
+     * テストケース ID18-3(手順1)
      */
     public function test_勤怠を更新できる(): void
     {
@@ -70,7 +70,7 @@ class AttendanceRecordWriteTest extends TestCase
     }
 
     /**
-     * テストケース ID18-3
+     * テストケース ID18-3(手順2)
      */
     public function test_存在しないIDの更新は404を返す(): void
     {
@@ -86,7 +86,7 @@ class AttendanceRecordWriteTest extends TestCase
     }
 
     /**
-     * テストケース ID18-4
+     * テストケース ID18-4(手順1)
      */
     public function test_勤怠を削除できる(): void
     {
@@ -101,7 +101,7 @@ class AttendanceRecordWriteTest extends TestCase
     }
 
     /**
-     * テストケース ID18-4
+     * テストケース ID18-4(手順2)
      */
     public function test_存在しないIDの削除は404を返す(): void
     {
