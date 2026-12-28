@@ -168,7 +168,6 @@ DB_DATABASE_TESTING=testing
 - アプリケーション: http://localhost
 - 一般ログイン画面: http://localhost/login
 - 管理者ログイン画面: http://localhost/admin/login
--
 - phpMyAdmin: http://localhost:8080
 
 ## ログイン情報
@@ -187,9 +186,10 @@ DB_DATABASE_TESTING=testing
 
 ## 補足（Notes）
 
-Vite のポート競合が起きた場合は npm run dev を再実行してください。
-Docker の初回起動には時間がかかる場合があります。
-Seeder により初期データ（勤怠データ・ユーザーなど）が自動投入されます。
+- Vite のポート競合が起きた場合は npm run dev を再実行してください。
+- Docker の初回起動には時間がかかる場合があります。
+- Seeder により初期データ（勤怠データ・ユーザーなど）が自動投入されます。
+- 初期データを入れ直す場合は `./vendor/bin/sail artisan migrate:fresh --seed` を実行してください（既存のデータはすべて削除されます）。
 
 ## APIエンドポイント一覧
 
