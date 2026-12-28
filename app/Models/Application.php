@@ -13,7 +13,6 @@ class Application extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'new_date',
         'new_clock_in',
         'new_clock_out',
