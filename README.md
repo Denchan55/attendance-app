@@ -126,7 +126,7 @@ composer install
 cp .env.example .env
 ```
 
-必要に応じて以下を確認・修正
+`.env` を開き（`.env.example` ではありません）、必要に応じて以下を確認・修正してください。
 
 ```bash
 DB_CONNECTION=mysql
@@ -169,6 +169,7 @@ DB_DATABASE_TESTING=testing
 - 一般ログイン画面: http://localhost/login
 - 管理者ログイン画面: http://localhost/admin/login
 - phpMyAdmin: http://localhost:8080
+- Mailpit（メール確認）: http://localhost:8025
 
 ## ログイン情報
 
@@ -186,6 +187,7 @@ DB_DATABASE_TESTING=testing
 
 ## 補足（Notes）
 
+- 一般ユーザーと管理者を切り替えるときは、ログアウトするか、シークレットウィンドウを使ってください（ログイン済みのまま別のログイン画面を開くと、ログイン中のユーザーの画面が表示されます）。
 - Vite のポート競合が起きた場合は npm run dev を再実行してください。
 - Docker の初回起動には時間がかかる場合があります。
 - Seeder により初期データ（勤怠データ・ユーザーなど）が自動投入されます。
